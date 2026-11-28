@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohan Ahmed — Luxury Fragrance Commercials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: #0f1012;
+      --border: rgba(212, 175, 55, 0.22);
+      --gold: #d4af37;
+      --text: #f4f1ea;
+      --muted: #9a958c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 72px 0 48px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      max-width: 580px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .specs {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: #cfc9be;
+    }
+
+    .specs li::before {
+      content: "— ";
+      color: var(--gold);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.25s ease;
+    }
+
+    .spec-card:hover {
+      border-color: var(--border);
+    }
+
+    .spec-card .video-frame {
+      max-width: 310px;
+      margin: 0 auto 18px;
+    }
+
+    .spec-meta {
+      text-align: center;
+    }
+
+    .spec-meta h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .spec-meta p {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .deliverables {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+
+    .deliv-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .deliv-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 56px 0 72px;
+      text-align: center;
+    }
+
+    footer h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--gold);
+      color: #070708;
+    }
+
+    @media (max-width: 768px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+      .featured-card .video-frame {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .deliverables {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Luxury Fragrance Commercials</div>
+      <h1>Rohan Ahmed</h1>
+      <p class="subtitle">
+        High-craft TVC visuals and bespoke sound design for niche and luxury perfume houses—delivered without studio overhead or physical shoot delays.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="section-label">Featured Hero Commercial</div>
+      <div class="featured-card">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" src="fahaliyas.mp4"></video>
+        </div>
+        <div>
+          <span class="badge">Full Commercial · Sound Design</span>
+          <h2 class="card-title">Fahaliya's — Signature Campaign Spot</h2>
+          <p class="card-desc">
+            Full-length luxury product commercial engineered for paid social acquisition, featuring dramatic lighting, bottle-accurate surface reflections, and custom foley/score mastering.
+          </p>
+          <ul class="specs">
+            <li>Formats: 9:16 (Reels / TikTok) &amp; 4:5 (Meta Feed)</li>
+            <li>Turnaround: 48–72 hours from bottle reference</li>
+            <li>Full perpetual global commercial usage rights</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="section-label">Spec Visual Tests</div>
+      <div class="grid-2">
+        <div class="spec-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="aphrodisiac.mp4"></video>
+          </div>
+          <div class="spec-meta">
+            <h3>Aphrodisiac — Nabeel &amp; Aqeel</h3>
+            <p>4-Sec Visual Test · Obsidian &amp; Botanical Lighting</p>
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="mausiqi.mp4"></video>
+          </div>
+          <div class="spec-meta">
+            <h3>Mausiqi — Colish</h3>
+            <p>4-Sec Visual Test · Wet Stone &amp; Amber Sweep</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="deliverables">
+      <div class="deliv-item">
+        <strong>48–72 Hours</strong>
+        <span>Fast Production Turnaround</span>
+      </div>
+      <div class="deliv-item">
+        <strong>9:16 &amp; 4:5</strong>
+        <span>Paid Ad Ready Masters</span>
+      </div>
+      <div class="deliv-item">
+        <strong>Custom Audio</strong>
+        <span>Licensed Score &amp; Foley</span>
+      </div>
+      <div class="deliv-item">
+        <strong>100% Buyout</strong>
+        <span>Perpetual Global Ad Rights</span>
+      </div>
+    </div>
+
+    <footer>
+      <h2>Commission a Commercial</h2>
+      <p>Available for single hero spots, multi-scent ad bundles, and complimentary 4-second bottle tests.</p>
+      <a class="cta-btn" href="mailto: rohanahmed18datascience@gmail.com?subject=Fragrance%20Commercial%20Inquiry">Get in Touch</a>
+    </footer>
+  </div>
+
+  <script>
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+      video.addEventListener('play', () => {
+        videos.forEach(other => {
+          if (other !== video) other.pause();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
