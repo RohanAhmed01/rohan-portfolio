@@ -303,6 +303,37 @@
       box-shadow: 0 14px 36px rgba(218, 181, 82, 0.42);
     }
 
+    .email-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(218, 181, 82, 0.45);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(218, 181, 82, 0.14);
+      color: #fff1c1;
+    }
+
     @media (max-width: 768px) {
       .featured-card {
         grid-template-columns: 1fr;
@@ -400,7 +431,11 @@
     <footer>
       <h2>Commission a Commercial</h2>
       <p>Available for single hero spots, multi-scent ad bundles, and complimentary 4-second bottle tests.</p>
-      <a class="cta-btn" href="rohanahmed18datascience@gmail.com?subject=Fragrance%20Commercial%20Inquiry">Get in Touch</a>
+      <a class="cta-btn" href="mailto:rohanahmed18datascience@gmail.com?subject=Fragrance%20Commercial%20Inquiry">Get in Touch</a>
+      <div class="email-row">
+        <span>rohanahmed18datascience@gmail.com</span>
+        <button class="copy-btn" id="copyEmailBtn" type="button">Copy Email</button>
+      </div>
     </footer>
   </div>
 
@@ -412,6 +447,15 @@
           if (other !== video) other.pause();
         });
       });
+    });
+
+    const copyBtn = document.getElementById('copyEmailBtn');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('rohanahmed18datascience@gmail.com');
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Email';
+      }, 2000);
     });
   </script>
 </body>
