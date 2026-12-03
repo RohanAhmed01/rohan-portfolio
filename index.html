@@ -33,7 +33,7 @@
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -185,18 +185,23 @@
       margin-right: 6px;
     }
 
-    .grid-2 {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
     .spec-card {
       background: linear-gradient(145deg, var(--surface-2) 0%, var(--surface) 100%);
       border: 1px solid rgba(218, 181, 82, 0.2);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
       transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .spec-card.highlight {
+      border-color: rgba(218, 181, 82, 0.45);
+      box-shadow: 0 18px 44px rgba(218, 181, 82, 0.08);
     }
 
     .spec-card:hover {
@@ -206,7 +211,7 @@
 
     .spec-card .video-frame {
       max-width: 315px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
     }
 
     .spec-meta {
@@ -215,16 +220,16 @@
 
     .spec-meta h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 23px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
     }
 
     .spec-meta p {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
     }
@@ -334,7 +339,7 @@
       color: #fff1c1;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .featured-card {
         grid-template-columns: 1fr;
       }
@@ -342,7 +347,7 @@
         max-width: 320px;
         margin: 0 auto;
       }
-      .grid-2 {
+      .grid-3 {
         grid-template-columns: 1fr;
       }
       .deliverables {
@@ -385,8 +390,18 @@
     </section>
 
     <section class="section" style="padding-top: 0;">
-      <div class="section-label">Spec Visual Tests</div>
-      <div class="grid-2">
+      <div class="section-label">Spec Visual Tests &amp; Look-Dev</div>
+      <div class="grid-3">
+        <div class="spec-card highlight">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" src="himeros.mp4"></video>
+          </div>
+          <div class="spec-meta">
+            <h3>Himeros — Elyon Dubai</h3>
+            <p>Look-Dev Mood Study · Amber Crystal &amp; Halo Lighting</p>
+          </div>
+        </div>
+
         <div class="spec-card">
           <div class="video-frame">
             <video controls playsinline preload="metadata" src="aphrodisiac.mp4"></video>
